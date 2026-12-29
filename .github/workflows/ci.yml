@@ -1,0 +1,33 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ["6.0.0", "6", "8", "10", "12", "14", "16", "18", "20", "22", "24", "26"]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Start the mock API
+        run: |
+          python3 test/mock_server.py > /dev/null &
+          curl --retry 20 --retry-connrefused --retry-delay 1 -sf http://127.0.0.1:8765/__health
+      - run: node --throw-deprecation test/test.js
+  types:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: npm install
+      - run: npm run test:types

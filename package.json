@@ -1,0 +1,20 @@
+{
+  "name": "facturear-legacy",
+  "version": "0.1.0",
+  "description": "SDK de facture.ar para versiones viejas de Node.js, desde la 6: facturas electrónicas de ARCA (ex AFIP) con CAE, en un solo archivo y sin dependencias.",
+  "keywords": ["arca", "afip", "factura-electronica", "facturacion-electronica", "argentina", "cae", "wsfe", "monotributo", "invoice", "e-invoicing", "sdk", "node6", "node8", "commonjs"],
+  "homepage": "https://www.facture.ar/developers",
+  "bugs": "https://github.com/facturear/facturear-node-legacy/issues",
+  "repository": { "type": "git", "url": "git+https://github.com/facturear/facturear-node-legacy.git" },
+  "license": "MIT",
+  "author": "facture.ar (https://www.facture.ar)",
+  "engines": { "node": ">=6" },
+  "main": "./facturear.js",
+  "types": "./facturear.d.ts",
+  "files": ["facturear.js", "facturear.d.ts"],
+  "scripts": {
+    "test": "node test/test.js",
+    "test:types": "tsc -p test/types"
+  },
+  "devDependencies": { "@types/node": "^22.0.0", "typescript": "^5.9.0" }
+}
